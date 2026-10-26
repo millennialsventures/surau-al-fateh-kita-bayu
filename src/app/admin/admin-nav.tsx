@@ -6,9 +6,14 @@ import { useState } from "react";
 
 import { Icon, type IconName } from "@/components/icon";
 
-const navItems: { href: "/admin" | "/admin/banners"; label: string; icon: IconName }[] = [
-  { href: "/admin", label: "Papan Pemuka", icon: "clipboard-list" },
+const navItems: {
+  href: "/admin" | "/admin/banners" | "/admin/payments";
+  label: string;
+  icon: IconName;
+}[] = [
+  { href: "/admin", label: "Ahli Kariah", icon: "clipboard-list" },
   { href: "/admin/banners", label: "Banner", icon: "image" },
+  { href: "/admin/payments", label: "Rekod Pembayaran", icon: "wallet" },
 ];
 
 interface AdminNavProps {
@@ -48,7 +53,10 @@ export function AdminNav({ authenticated }: AdminNavProps) {
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <nav aria-label="Navigasi pentadbir" className="mt-16 space-y-1 lg:mt-0">
+        <nav
+          aria-label="Navigasi pentadbir"
+          className="mt-16 space-y-1 lg:mt-0"
+        >
           {navItems.map((item) => {
             const active = pathname === item.href;
             return (
@@ -57,7 +65,9 @@ export function AdminNav({ authenticated }: AdminNavProps) {
                 href={item.href}
                 onClick={() => setIsOpen(false)}
                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
-                  active ? "bg-forest text-white" : "text-forest/80 hover:bg-brand-50"
+                  active
+                    ? "bg-forest text-white"
+                    : "text-forest/80 hover:bg-brand-50"
                 }`}
               >
                 <Icon name={item.icon} size={18} />

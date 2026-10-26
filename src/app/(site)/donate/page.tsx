@@ -6,6 +6,7 @@ import { CtaBand } from "@/components/cta-band";
 import { DonateCard } from "@/components/donate-card";
 import { Icon } from "@/components/icon";
 import { PageHeader } from "@/components/page-header";
+import { PaymentRecordForm } from "@/components/payment-record-form";
 import { Section } from "@/components/section";
 import { SectionHeading } from "@/components/section-heading";
 
@@ -133,6 +134,20 @@ export default function DonatePage() {
                 </div>
               </div>
             </div>
+          </div>
+        </Container>
+      </Section>
+
+      {/* Rekod Pembayaran */}
+      <Section tone="sand" spacing="lg">
+        <Container>
+          <SectionHeading
+            title="Rekod Pembayaran Anda"
+            description="Sudah membuat pindahan di atas? Lengkapkan borang ini agar Bendahari dapat merekodkan sumbangan anda."
+          />
+
+          <div className="mt-10">
+            <PaymentRecordForm />
           </div>
         </Container>
       </Section>
