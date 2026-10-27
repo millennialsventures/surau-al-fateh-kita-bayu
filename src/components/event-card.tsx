@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import type { EventRecord } from "@/content/events";
 
 import { Card } from "./card";
@@ -35,6 +37,18 @@ export function EventCard({ event }: EventCardProps) {
 
   return (
     <Card as="article" accent className="flex h-full flex-col sm:flex-row sm:gap-6">
+      {event.poster_url ? (
+        <div className="relative mb-4 aspect-video w-full shrink-0 overflow-hidden rounded-xl sm:mb-0 sm:aspect-square sm:w-40">
+          <Image
+            src={event.poster_url}
+            alt={event.title_ms}
+            fill
+            sizes="(max-width: 640px) 100vw, 160px"
+            className="object-cover"
+          />
+        </div>
+      ) : null}
+
       {/* Date block — shrinks to a single line on small screens. */}
       <div className="flex shrink-0 items-center gap-4 border-b border-hairline pb-4 sm:w-24 sm:flex-col sm:items-start sm:border-r sm:border-b-0 sm:pb-0 sm:pr-6">
         <span className="font-display text-3xl leading-none font-semibold text-forest tabular-nums">

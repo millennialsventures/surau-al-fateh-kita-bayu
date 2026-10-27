@@ -1,47 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
+
+import type { EventRecord } from "@/content/events";
+
 import { Container } from "./container";
 
-interface ActivityCardData {
-  id: string;
-  title: string;
-  description: string;
-  image: string;
-  href: string;
+const FALLBACK_IMAGE = "/images/activity-gotong-royong.png";
+
+interface ActivitiesSectionProps {
+  events: EventRecord[];
 }
 
-const activitiesData: ActivityCardData[] = [
-  {
-    id: "gotong-royong",
-    title: "Program Gotong-Royong",
-    description: "Bersama menjayakan kerja-kerja pembersihan dan penyelenggaraan surau.",
-    image: "/images/activity-gotong-royong.png",
-    href: "/events",
-  },
-  {
-    id: "mesyuarat-kariah",
-    title: "Mesyuarat Ahli Kariah",
-    description: "Perbincangan demi kemajuan surau dan komuniti.",
-    image: "/images/activity-mesyuarat.png",
-    href: "/events",
-  },
-  {
-    id: "jamuan-ukhuwah",
-    title: "Majlis Jamuan & Ukhuwah",
-    description: "Merai ukhuwah melalui program kebersamaan.",
-    image: "/images/activity-jamuan.png",
-    href: "/events",
-  },
-  {
-    id: "ceramah-khas",
-    title: "Program Khas & Ceramah",
-    description: "Menambah ilmu, memperkukuh iman.",
-    image: "/images/activity-ceramah.png",
-    href: "/events",
-  },
-];
-
-export function ActivitiesSection() {
+export function ActivitiesSection({ events }: ActivitiesSectionProps) {
   return (
     <section id="aktiviti" className="py-16 sm:py-24 bg-[#004818] text-white">
       <Container>
@@ -70,37 +40,43 @@ export function ActivitiesSection() {
           </Link>
         </div>
 
-        {/* 4 Cards Grid */}
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {activitiesData.map((item) => (
-            <Link
-              key={item.id}
-              href={item.href}
-              className="group flex flex-col overflow-hidden rounded-2xl bg-white text-[#14201a] shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
-            >
-              {/* Photo */}
-              <div className="relative aspect-4/3 w-full overflow-hidden bg-mist">
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                />
-              </div>
+        {/* Cards Grid */}
+        {events.length > 0 ? (
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {events.map((event) => (
+              <Link
+                key={event.id}
+                href="/events"
+                className="group flex flex-col overflow-hidden rounded-2xl bg-white text-[#14201a] shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
+              >
+                {/* Photo */}
+                <div className="relative aspect-4/3 w-full overflow-hidden bg-mist">
+                  <Image
+                    src={event.poster_url ?? FALLBACK_IMAGE}
+                    alt={event.title_ms}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  />
+                </div>
 
-              {/* Text content */}
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-display text-base font-bold text-forest transition-colors group-hover:text-leaf">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm text-ink-soft leading-relaxed flex-1">
-                  {item.description}
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
+                {/* Text content */}
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="font-display text-base font-bold text-forest transition-colors group-hover:text-leaf">
+                    {event.title_ms}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-ink-soft leading-relaxed flex-1">
+                    {event.description_ms}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-10 text-sm text-white/70">
+            Belum ada aktiviti akan datang. Semak semula tidak lama lagi.
+          </p>
+        )}
       </Container>
     </section>
   );

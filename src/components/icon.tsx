@@ -48,7 +48,8 @@ export type IconName =
   | "trash"
   | "upload"
   | "eye"
-  | "eye-off";
+  | "eye-off"
+  | "pencil";
 
 const paths: Record<IconName, React.ReactNode> = {
   mosque: (
@@ -287,6 +288,12 @@ const paths: Record<IconName, React.ReactNode> = {
       <path d="M6.61 6.61C3.96 8.3 2 11.6 2 12s3.5 7 10 7a9.77 9.77 0 0 0 5.39-1.61" />
       <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
       <line x1="2" x2="22" y1="2" y2="22" />
+    </>
+  ),
+  pencil: (
+    <>
+      <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+      <path d="M15 5l4 4" />
     </>
   ),
 };

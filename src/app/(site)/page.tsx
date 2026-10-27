@@ -8,14 +8,16 @@ import { QuranSection } from "@/components/quran-section";
 import { ServicesSection } from "@/components/services-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
 import { fetchActiveBanners } from "@/lib/hero-banners";
+import { fetchUpcomingPublishedEvents } from "@/lib/events";
 import { getTodayPrayerTimes } from "@/lib/prayer-times";
 
 export const revalidate = 1800; // Refresh every 30 minutes for prayer times
 
 export default async function HomePage() {
-  const [schedule, banners] = await Promise.all([
+  const [schedule, banners, upcomingEvents] = await Promise.all([
     getTodayPrayerTimes("SGR01"),
     fetchActiveBanners(),
+    fetchUpcomingPublishedEvents(4),
   ]);
 
   return (
@@ -33,7 +35,7 @@ export default async function HomePage() {
       <ServicesSection />
 
       {/* 5. Aktiviti Surau (Green Container with 4 Cards) */}
-      <ActivitiesSection />
+      <ActivitiesSection events={upcomingEvents} />
 
       {/* 6. Waktu Solat Automatik (Zon SGR01) */}
       <PrayerTimesSection schedule={schedule} />

@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/page-header";
 import { Placeholder } from "@/components/placeholder";
 import { Section } from "@/components/section";
 import { SectionHeading } from "@/components/section-heading";
-import { publishedEvents } from "@/content/events";
+import { fetchPublishedEvents } from "@/lib/events";
 
 export const metadata: Metadata = {
   title: "Aktiviti",
@@ -16,7 +16,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/events" },
 };
 
-export default function EventsPage() {
+export const revalidate = 300;
+
+export default async function EventsPage() {
+  const publishedEvents = await fetchPublishedEvents();
+
   return (
     <>
       <PageHeader
@@ -49,14 +53,6 @@ export default function EventsPage() {
               />
             </div>
           )}
-
-          <div className="mt-10">
-            <Placeholder
-              label="Gambar poster"
-              hint="Poster aktiviti akan dimuat naik oleh jawatankuasa selepas disahkan."
-              icon="sparkle"
-            />
-          </div>
         </Container>
       </Section>
 

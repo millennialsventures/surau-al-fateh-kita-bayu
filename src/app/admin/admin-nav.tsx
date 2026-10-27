@@ -7,12 +7,13 @@ import { useState } from "react";
 import { Icon, type IconName } from "@/components/icon";
 
 const navItems: {
-  href: "/admin" | "/admin/banners" | "/admin/payments";
+  href: "/admin" | "/admin/banners" | "/admin/events" | "/admin/payments";
   label: string;
   icon: IconName;
 }[] = [
   { href: "/admin", label: "Ahli Kariah", icon: "clipboard-list" },
   { href: "/admin/banners", label: "Banner", icon: "image" },
+  { href: "/admin/events", label: "Aktiviti", icon: "calendar" },
   { href: "/admin/payments", label: "Rekod Pembayaran", icon: "wallet" },
 ];
 
