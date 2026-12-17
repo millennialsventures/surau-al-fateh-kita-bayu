@@ -50,7 +50,7 @@ export function AdminNav({ authenticated }: AdminNavProps) {
       ) : null}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 translate-x-0 bg-white p-4 shadow-xl transition-transform duration-300 ease-[var(--ease-calm)] lg:sticky lg:top-16 lg:z-0 lg:h-[calc(100vh-4rem)] lg:w-60 lg:shrink-0 lg:translate-x-0 lg:border-r lg:border-hairline lg:bg-sand lg:shadow-none ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-white p-4 shadow-xl transition-transform duration-300 ease-[var(--ease-calm)] lg:sticky lg:top-16 lg:z-0 lg:h-[calc(100vh-4rem)] lg:w-60 lg:shrink-0 lg:translate-x-0 lg:border-r lg:border-hairline lg:bg-sand lg:shadow-none ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
