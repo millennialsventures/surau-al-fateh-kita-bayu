@@ -35,12 +35,16 @@ export function AdminDashboard({
     setLoginError(null);
 
     startTransition(async () => {
-      const res = await loginAdminAction(password);
-      if (res.success) {
-        setIsAuthenticated(true);
-        window.location.reload();
-      } else {
-        setLoginError(res.error || "Kata laluan salah.");
+      try {
+        const res = await loginAdminAction(password);
+        if (res.success) {
+          setIsAuthenticated(true);
+          window.location.reload();
+        } else {
+          setLoginError(res.error || "Kata laluan salah.");
+        }
+      } catch {
+        setLoginError("Log masuk gagal. Sila semak sambungan internet anda dan cuba lagi.");
       }
     });
   }
@@ -201,6 +205,10 @@ export function AdminDashboard({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Masukkan kata laluan"
+                autoComplete="current-password"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 className="w-full rounded-xl border border-hairline bg-white px-4 py-2.5 pr-11 text-sm text-ink focus:border-forest focus:outline-none focus:ring-1 focus:ring-forest"
               />
               <button
