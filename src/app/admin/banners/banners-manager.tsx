@@ -165,8 +165,8 @@ export function BannersManager({
               className="block w-full rounded-xl border border-hairline bg-white px-3.5 py-2.5 text-xs text-ink file:mr-3 file:rounded-full file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-forest"
             />
             <p className="mt-1.5 text-[0.7rem] text-ink-soft">
-              Disyorkan: 1920×1080px atau lebih, format JPG/PNG/WEBP, maksimum
-              5MB.
+              Disyorkan: 1920×1080px (nisbah 16:9) atau lebih, format
+              JPG/PNG/WEBP, maksimum 5MB. Imej dipaparkan penuh tanpa dipotong.
             </p>
           </div>
 
@@ -176,7 +176,7 @@ export function BannersManager({
               <img
                 src={previewUrl}
                 alt="Pratonton banner"
-                className="size-full object-cover"
+                className="size-full object-contain"
               />
             ) : (
               <div className="flex size-full items-center justify-center text-ink-soft/60">
@@ -263,7 +263,7 @@ export function BannersManager({
                         alt={banner.alt_text || "Banner"}
                         fill
                         sizes="192px"
-                        className="object-cover"
+                        className="object-contain"
                       />
                     ) : (
                       <div className="flex size-full items-center justify-center text-ink-soft/60">
