@@ -8,6 +8,10 @@ import Autoplay from "embla-carousel-autoplay";
 import { getBannerPublicUrl, type HeroBannerRecord } from "@/lib/hero-banners";
 import { Icon } from "./icon";
 
+const FRAME_RATIO = 16 / 9;
+// Images this close to 16:9 are stretched the last few pixels to fill the frame.
+const RATIO_TOLERANCE = 0.05;
+
 interface HeroBannerCarouselProps {
   banners: HeroBannerRecord[];
 }
@@ -33,6 +37,13 @@ export function HeroBannerCarousel({ banners }: HeroBannerCarouselProps) {
   );
 
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [fillIds, setFillIds] = useState<string[]>([]);
+
+  function handleImageLoad(id: string, img: HTMLImageElement) {
+    const ratio = img.naturalWidth / img.naturalHeight;
+    if (Math.abs(ratio / FRAME_RATIO - 1) > RATIO_TOLERANCE) return;
+    setFillIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  }
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -62,7 +73,7 @@ export function HeroBannerCarousel({ banners }: HeroBannerCarouselProps) {
             return (
               <div
                 key={banner.id}
-                className="relative aspect-video max-h-[80svh] min-w-0 flex-[0_0_100%] overflow-hidden"
+                className="relative aspect-video min-w-0 flex-[0_0_100%] overflow-hidden"
               >
                 {publicUrl ? (
                   <>
@@ -81,7 +92,8 @@ export function HeroBannerCarousel({ banners }: HeroBannerCarouselProps) {
                       fill
                       sizes="100vw"
                       priority={index === 0}
-                      className="object-contain"
+                      onLoad={(e) => handleImageLoad(banner.id, e.currentTarget)}
+                      className={fillIds.includes(banner.id) ? "object-fill" : "object-contain"}
                     />
                   </>
                 ) : null}
