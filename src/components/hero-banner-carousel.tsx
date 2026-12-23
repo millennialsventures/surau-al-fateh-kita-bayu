@@ -62,17 +62,28 @@ export function HeroBannerCarousel({ banners }: HeroBannerCarouselProps) {
             return (
               <div
                 key={banner.id}
-                className="relative aspect-[16/9] max-h-[600px] min-w-0 flex-[0_0_100%] sm:aspect-[21/9]"
+                className="relative aspect-video max-h-[80svh] min-w-0 flex-[0_0_100%] overflow-hidden"
               >
                 {publicUrl ? (
-                  <Image
-                    src={publicUrl}
-                    alt={banner.alt_text || "Banner Surau Al-Fateh"}
-                    fill
-                    sizes="100vw"
-                    priority={index === 0}
-                    className="object-cover"
-                  />
+                  <>
+                    {/* Blurred copy fills any space the full, uncropped image leaves. */}
+                    <Image
+                      src={publicUrl}
+                      alt=""
+                      aria-hidden="true"
+                      fill
+                      sizes="10vw"
+                      className="scale-110 object-cover opacity-60 blur-2xl"
+                    />
+                    <Image
+                      src={publicUrl}
+                      alt={banner.alt_text || "Banner Surau Al-Fateh"}
+                      fill
+                      sizes="100vw"
+                      priority={index === 0}
+                      className="object-contain"
+                    />
+                  </>
                 ) : null}
 
                 {banner.caption ? (
