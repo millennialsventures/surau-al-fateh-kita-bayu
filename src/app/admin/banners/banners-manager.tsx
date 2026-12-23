@@ -165,18 +165,19 @@ export function BannersManager({
               className="block w-full rounded-xl border border-hairline bg-white px-3.5 py-2.5 text-xs text-ink file:mr-3 file:rounded-full file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-forest"
             />
             <p className="mt-1.5 text-[0.7rem] text-ink-soft">
-              Disyorkan: 1920×1080px (nisbah 16:9) atau lebih, format
-              JPG/PNG/WEBP, maksimum 5MB. Imej dipaparkan penuh tanpa dipotong.
+              Saiz terbaik: 1920×690px, format JPG/PNG/WEBP, maksimum 5MB.
+              Imej dengan nisbah lain akan diregangkan untuk memenuhi ruang
+              banner.
             </p>
           </div>
 
-          <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-hairline bg-sand">
+          <div className="relative aspect-[1920/690] w-full overflow-hidden rounded-xl border border-hairline bg-sand">
             {previewUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={previewUrl}
                 alt="Pratonton banner"
-                className="size-full object-contain"
+                className="size-full object-fill"
               />
             ) : (
               <div className="flex size-full items-center justify-center text-ink-soft/60">
@@ -256,14 +257,14 @@ export function BannersManager({
                   key={banner.id}
                   className="flex flex-col gap-4 rounded-2xl border border-hairline bg-white p-4 shadow-xs sm:flex-row sm:items-center"
                 >
-                  <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-sand sm:w-48">
+                  <div className="relative aspect-[1920/690] w-full shrink-0 overflow-hidden rounded-xl bg-sand sm:w-48">
                     {publicUrl ? (
                       <Image
                         src={publicUrl}
                         alt={banner.alt_text || "Banner"}
                         fill
                         sizes="192px"
-                        className="object-contain"
+                        className="object-fill"
                       />
                     ) : (
                       <div className="flex size-full items-center justify-center text-ink-soft/60">

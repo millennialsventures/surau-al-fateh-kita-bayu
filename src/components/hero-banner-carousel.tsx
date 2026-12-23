@@ -8,10 +8,6 @@ import Autoplay from "embla-carousel-autoplay";
 import { getBannerPublicUrl, type HeroBannerRecord } from "@/lib/hero-banners";
 import { Icon } from "./icon";
 
-const FRAME_RATIO = 16 / 9;
-// Images this close to 16:9 are stretched the last few pixels to fill the frame.
-const RATIO_TOLERANCE = 0.05;
-
 interface HeroBannerCarouselProps {
   banners: HeroBannerRecord[];
 }
@@ -37,13 +33,6 @@ export function HeroBannerCarousel({ banners }: HeroBannerCarouselProps) {
   );
 
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [fillIds, setFillIds] = useState<string[]>([]);
-
-  function handleImageLoad(id: string, img: HTMLImageElement) {
-    const ratio = img.naturalWidth / img.naturalHeight;
-    if (Math.abs(ratio / FRAME_RATIO - 1) > RATIO_TOLERANCE) return;
-    setFillIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
-  }
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -73,35 +62,23 @@ export function HeroBannerCarousel({ banners }: HeroBannerCarouselProps) {
             return (
               <div
                 key={banner.id}
-                className="relative aspect-video min-w-0 flex-[0_0_100%] overflow-hidden"
+                className="relative aspect-[1920/690] min-w-0 flex-[0_0_100%] overflow-hidden"
               >
                 {publicUrl ? (
-                  <>
-                    {/* Blurred copy fills any space the full, uncropped image leaves. */}
-                    <Image
-                      src={publicUrl}
-                      alt=""
-                      aria-hidden="true"
-                      fill
-                      sizes="10vw"
-                      className="scale-110 object-cover opacity-60 blur-2xl"
-                    />
-                    <Image
-                      src={publicUrl}
-                      alt={banner.alt_text || "Banner Surau Al-Fateh"}
-                      fill
-                      sizes="100vw"
-                      priority={index === 0}
-                      onLoad={(e) => handleImageLoad(banner.id, e.currentTarget)}
-                      className={fillIds.includes(banner.id) ? "object-fill" : "object-contain"}
-                    />
-                  </>
+                  <Image
+                    src={publicUrl}
+                    alt={banner.alt_text || "Banner Surau Al-Fateh"}
+                    fill
+                    sizes="100vw"
+                    priority={index === 0}
+                    className="object-fill"
+                  />
                 ) : null}
 
                 {banner.caption ? (
-                  <div className="absolute inset-0 flex items-start pt-10 sm:items-center sm:pt-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10 sm:from-black/70 sm:via-black/35 sm:to-transparent">
-                    <div className="max-w-[60%] px-4 sm:max-w-xl sm:px-10 lg:max-w-2xl lg:px-14">
-                      <p className="font-display text-lg font-extrabold leading-[1.15] tracking-tight text-white drop-shadow-sm sm:text-4xl lg:text-6xl">
+                  <div className="absolute inset-0 flex items-center bg-gradient-to-r from-black/75 via-black/45 to-black/10 sm:from-black/70 sm:via-black/35 sm:to-transparent">
+                    <div className="max-w-[80%] pl-14 sm:max-w-xl sm:px-10 lg:max-w-2xl lg:px-14">
+                      <p className="font-display text-sm font-extrabold leading-[1.15] tracking-tight text-white drop-shadow-sm sm:text-4xl lg:text-6xl">
                         {banner.caption}
                       </p>
                     </div>
